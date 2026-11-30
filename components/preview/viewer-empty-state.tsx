@@ -26,7 +26,7 @@ export function ViewerEmptyState({ onSelectSample }: ViewerEmptyStateProps) {
     <div className="bg-canvas-dots flex h-full min-h-[24rem] flex-col items-center justify-center px-6 py-16 text-center">
       <div className="max-w-md rounded-panel border border-border bg-surface/95 px-6 py-7 shadow-soft backdrop-blur-xs">
         <div className="mx-auto mb-4 flex justify-center">
-          <ExcaliviewLogo className="h-10 w-10" />
+          <ExcaliviewLogo className="h-14 w-14" />
         </div>
         <h2 className="text-base font-semibold text-foreground">
           Paste a GitHub link to preview

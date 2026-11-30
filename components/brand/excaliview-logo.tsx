@@ -2,7 +2,7 @@ interface ExcaliviewLogoProps {
   className?: string;
 }
 
-export function ExcaliviewLogo({ className = "h-7 w-7" }: ExcaliviewLogoProps) {
+export function ExcaliviewLogo({ className = "h-9 w-9" }: ExcaliviewLogoProps) {
   return (
     <svg
       viewBox="0 0 32 32"

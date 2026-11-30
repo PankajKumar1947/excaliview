@@ -8,7 +8,7 @@ import { useTheme } from "@/components/theme-provider";
 
 export function SiteHeader() {
   const pathname = usePathname();
-  const { theme, toggleTheme } = useTheme();
+  const { toggleTheme } = useTheme();
 
   if (pathname?.startsWith("/s/")) {
     return null;
@@ -21,7 +21,7 @@ export function SiteHeader() {
           href="/"
           className="flex items-center gap-2.5 text-foreground transition-colors hover:text-brand focus-visible:rounded-control focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
         >
-          <ExcaliviewLogo className="h-7 w-7" />
+          <ExcaliviewLogo className="h-9 w-9" />
           <span className="text-base font-semibold tracking-tight">
             Excaliview
           </span>
@@ -32,7 +32,7 @@ export function SiteHeader() {
           className="flex items-center gap-3 sm:gap-4"
         >
           <a
-            href="https://github.com"
+            href="https://github.com/PankajKumar1947/excaliview"
             target="_blank"
             rel="noopener noreferrer"
             className="text-sm text-muted transition-colors hover:text-foreground focus-visible:rounded-control focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
@@ -43,19 +43,12 @@ export function SiteHeader() {
           <button
             type="button"
             onClick={toggleTheme}
-            aria-label={
-              theme === "dark" ? "Switch to light mode" : "Switch to dark mode"
-            }
-            title={
-              theme === "dark" ? "Switch to light mode" : "Switch to dark mode"
-            }
+            aria-label="Toggle color theme"
+            title="Toggle color theme"
             className="inline-flex h-9 w-9 items-center justify-center rounded-control border border-border bg-surface text-muted transition-colors hover:border-border-strong hover:bg-surface-muted hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
           >
-            {theme === "dark" ? (
-              <Sun className="h-4 w-4" aria-hidden="true" />
-            ) : (
-              <Moon className="h-4 w-4" aria-hidden="true" />
-            )}
+            <Sun className="hidden h-4 w-4 dark:block" aria-hidden="true" />
+            <Moon className="block h-4 w-4 dark:hidden" aria-hidden="true" />
           </button>
         </nav>
       </div>
