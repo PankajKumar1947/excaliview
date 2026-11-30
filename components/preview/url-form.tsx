@@ -69,7 +69,7 @@ export function UrlForm({
         </button>
       </div>
 
-      <p className="text-xs text-muted">
+      <p className="text-sm text-muted">
         Supports public{" "}
         <span className="font-mono text-foreground">github.com</span>{" "}
         <span className="font-mono text-subtle">/blob/</span> and{" "}

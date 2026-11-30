@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import { Eye, Link2, Share2 } from "lucide-react";
 import { DiagramViewer } from "@/components/preview/diagram-viewer";
 import { UrlForm } from "@/components/preview/url-form";
 import { ViewerEmptyState } from "@/components/preview/viewer-empty-state";
@@ -125,6 +126,14 @@ export function PreviewWorkspace({ initialUrl = "" }: PreviewWorkspaceProps) {
     };
   }, [initialUrl]);
 
+  const handleSelectSample = useCallback(
+    (sampleUrl: string) => {
+      setUrlInput(sampleUrl);
+      void loadDiagram(sampleUrl);
+    },
+    [loadDiagram]
+  );
+
   const handleReset = useCallback(() => {
     abortControllerRef.current?.abort();
     setUrlInput("");
@@ -135,13 +144,20 @@ export function PreviewWorkspace({ initialUrl = "" }: PreviewWorkspaceProps) {
   return (
     <div className="mx-auto flex w-full max-w-content flex-1 flex-col gap-6 px-4 py-6 sm:px-6 sm:py-8">
       <section className="space-y-4">
-        <div className="space-y-1.5">
+        <div className="space-y-2">
+          <div className="inline-flex items-center gap-2 rounded-control border border-border bg-surface px-2.5 py-1 text-sm font-medium text-muted">
+            <span
+              aria-hidden="true"
+              className="h-1.5 w-1.5 rounded-full bg-brand"
+            />
+            <span>Public GitHub · Read-only viewer</span>
+          </div>
           <h1 className="text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">
             View Excalidraw diagrams instantly.
           </h1>
           <p className="max-w-2xl text-sm text-muted sm:text-base">
             Paste a public GitHub link to preview an Excalidraw file—no download
-            required.
+            or sign-in required.
           </p>
         </div>
 
@@ -157,7 +173,9 @@ export function PreviewWorkspace({ initialUrl = "" }: PreviewWorkspaceProps) {
         aria-label="Diagram viewer"
         className="flex flex-1 flex-col overflow-hidden rounded-card border border-border bg-viewer-background shadow-soft"
       >
-        {state.status === "idle" && <ViewerEmptyState />}
+        {state.status === "idle" && (
+          <ViewerEmptyState onSelectSample={handleSelectSample} />
+        )}
         {state.status === "loading" && <ViewerLoading />}
         {state.status === "error" && (
           <ViewerError
@@ -174,6 +192,67 @@ export function PreviewWorkspace({ initialUrl = "" }: PreviewWorkspaceProps) {
           />
         )}
       </section>
+
+      {state.status === "idle" && (
+        <section
+          aria-label="Key capabilities"
+          className="grid overflow-hidden rounded-panel border border-border bg-surface divide-y divide-border sm:grid-cols-3 sm:divide-x sm:divide-y-0"
+        >
+          <div className="flex flex-col gap-3 p-5 sm:p-6">
+            <div className="flex items-center justify-between">
+              <span className="inline-flex h-9 w-9 items-center justify-center rounded-control border border-border bg-surface-muted text-brand">
+                <Link2 className="h-4 w-4" aria-hidden="true" />
+              </span>
+              <span className="font-mono text-sm text-subtle">01</span>
+            </div>
+            <div className="space-y-1">
+              <h2 className="text-base font-semibold tracking-tight text-foreground">
+                Direct GitHub links
+              </h2>
+              <p className="text-sm leading-relaxed text-muted">
+                Paste any public blob or raw GitHub URL. Files are fetched
+                directly with automatic CDN fallback.
+              </p>
+            </div>
+          </div>
+
+          <div className="flex flex-col gap-3 p-5 sm:p-6">
+            <div className="flex items-center justify-between">
+              <span className="inline-flex h-9 w-9 items-center justify-center rounded-control border border-border bg-surface-muted text-brand">
+                <Eye className="h-4 w-4" aria-hidden="true" />
+              </span>
+              <span className="font-mono text-sm text-subtle">02</span>
+            </div>
+            <div className="space-y-1">
+              <h2 className="text-base font-semibold tracking-tight text-foreground">
+                Official SDK viewer
+              </h2>
+              <p className="text-sm leading-relaxed text-muted">
+                Read-only Excalidraw rendering with zoom, pan, fit-to-screen,
+                fullscreen, and synced light or dark themes.
+              </p>
+            </div>
+          </div>
+
+          <div className="flex flex-col gap-3 p-5 sm:p-6">
+            <div className="flex items-center justify-between">
+              <span className="inline-flex h-9 w-9 items-center justify-center rounded-control border border-border bg-surface-muted text-brand">
+                <Share2 className="h-4 w-4" aria-hidden="true" />
+              </span>
+              <span className="font-mono text-sm text-subtle">03</span>
+            </div>
+            <div className="space-y-1">
+              <h2 className="text-base font-semibold tracking-tight text-foreground">
+                Shareable previews
+              </h2>
+              <p className="text-sm leading-relaxed text-muted">
+                Copy a clean preview link anytime. Diagrams are never stored on
+                our servers.
+              </p>
+            </div>
+          </div>
+        </section>
+      )}
     </div>
   );
 }

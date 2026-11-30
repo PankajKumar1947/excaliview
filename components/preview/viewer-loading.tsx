@@ -15,7 +15,7 @@ export function ViewerLoading() {
         <p className="text-sm font-medium text-foreground">
           Fetching and validating diagram...
         </p>
-        <p className="text-xs text-muted">
+        <p className="text-sm text-muted">
           Resolving public GitHub file and checking scene structure.
         </p>
       </div>

@@ -39,7 +39,7 @@ export function ViewerToolbar({
 }: ViewerToolbarProps) {
   return (
     <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border bg-surface px-3 py-2 sm:px-4">
-      <div className="flex min-w-0 items-center gap-2 text-xs">
+      <div className="flex min-w-0 items-center gap-2 text-sm">
         <span className="truncate font-mono font-medium text-foreground">
           {source.owner}/{source.repo}
         </span>
@@ -78,7 +78,7 @@ export function ViewerToolbar({
           title={
             copiedShareUrl ? "Share link copied" : "Copy shareable preview link"
           }
-          className="mr-1 inline-flex h-8 items-center gap-1.5 rounded-control border border-border bg-surface px-2.5 text-xs font-medium text-foreground transition-colors hover:border-border-strong hover:bg-surface-muted focus-visible:outline-2 focus-visible:outline-focus"
+          className="mr-1 inline-flex h-8 items-center gap-1.5 rounded-control border border-border bg-surface px-2.5 text-sm font-medium text-foreground transition-colors hover:border-border-strong hover:bg-surface-muted focus-visible:outline-2 focus-visible:outline-focus"
         >
           {copiedShareUrl ? (
             <>
@@ -109,7 +109,7 @@ export function ViewerToolbar({
             onClick={onZoomReset}
             aria-label="Reset zoom to 100%"
             title="Reset zoom to 100%"
-            className="inline-flex h-7 min-w-[3.25rem] items-center justify-center rounded-control px-1.5 font-mono text-xs text-foreground transition-colors hover:bg-surface focus-visible:outline-2 focus-visible:outline-focus"
+            className="inline-flex h-7 min-w-[3.25rem] items-center justify-center rounded-control px-1.5 font-mono text-sm text-foreground transition-colors hover:bg-surface focus-visible:outline-2 focus-visible:outline-focus"
           >
             {zoomPercent}%
           </button>

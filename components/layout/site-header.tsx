@@ -2,24 +2,20 @@
 
 import Link from "next/link";
 import { Moon, Sun } from "lucide-react";
+import { ExcaliviewLogo } from "@/components/brand/excaliview-logo";
 import { useTheme } from "@/components/theme-provider";
 
 export function SiteHeader() {
   const { theme, toggleTheme } = useTheme();
 
   return (
-    <header className="border-b border-border bg-surface/80 backdrop-blur-sm">
-      <div className="mx-auto flex h-14 w-full max-w-content items-center justify-between px-4 sm:px-6">
+    <header className="mx-auto w-full max-w-content px-4 sm:px-6">
+      <div className="flex h-14 items-center justify-between border-b border-border">
         <Link
           href="/"
           className="flex items-center gap-2.5 text-foreground transition-colors hover:text-brand focus-visible:rounded-control focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
         >
-          <span
-            aria-hidden="true"
-            className="flex h-7 w-7 items-center justify-center rounded-control border border-border-strong bg-surface-muted font-mono text-xs font-semibold text-brand"
-          >
-            EV
-          </span>
+          <ExcaliviewLogo className="h-7 w-7" />
           <span className="text-base font-semibold tracking-tight">
             Excaliview
           </span>

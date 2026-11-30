@@ -180,7 +180,7 @@ export function DiagramViewer({ scene, source, warning }: DiagramViewerProps) {
       />
 
       {warning && (
-        <div className="border-b border-border bg-surface-muted px-4 py-2 text-xs text-warning">
+        <div className="border-b border-border bg-surface-muted px-4 py-2 text-sm text-warning">
           {warning}
         </div>
       )}
