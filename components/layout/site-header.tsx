@@ -1,12 +1,18 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { Moon, Sun } from "lucide-react";
 import { ExcaliviewLogo } from "@/components/brand/excaliview-logo";
 import { useTheme } from "@/components/theme-provider";
 
 export function SiteHeader() {
+  const pathname = usePathname();
   const { theme, toggleTheme } = useTheme();
+
+  if (pathname?.startsWith("/s/")) {
+    return null;
+  }
 
   return (
     <header className="mx-auto w-full max-w-content px-4 sm:px-6">

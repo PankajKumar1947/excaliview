@@ -27,11 +27,14 @@ type ViewerState =
 
 interface PreviewWorkspaceProps {
   initialUrl?: string;
+  preserveBrowserUrl?: boolean;
+  initialShortPath?: string;
 }
 
 async function fetchDiagram(
   trimmedUrl: string,
-  signal: AbortSignal
+  signal: AbortSignal,
+  preserveBrowserUrl: boolean
 ): Promise<ViewerState> {
   try {
     const endpoint = `/api/preview?url=${encodeURIComponent(trimmedUrl)}`;
@@ -42,13 +45,15 @@ async function fetchDiagram(
       return { status: "error", error: payload.error };
     }
 
-    const nextShareUrl = new URL("/preview", window.location.origin);
-    nextShareUrl.searchParams.set("url", payload.source.url);
-    window.history.replaceState(
-      null,
-      "",
-      nextShareUrl.pathname + nextShareUrl.search
-    );
+    if (!preserveBrowserUrl) {
+      const nextShareUrl = new URL("/preview", window.location.origin);
+      nextShareUrl.searchParams.set("url", payload.source.url);
+      window.history.replaceState(
+        null,
+        "",
+        nextShareUrl.pathname + nextShareUrl.search
+      );
+    }
 
     return {
       status: "ready",
@@ -72,7 +77,11 @@ async function fetchDiagram(
   }
 }
 
-export function PreviewWorkspace({ initialUrl = "" }: PreviewWorkspaceProps) {
+export function PreviewWorkspace({
+  initialUrl = "",
+  preserveBrowserUrl = false,
+  initialShortPath,
+}: PreviewWorkspaceProps) {
   const [urlInput, setUrlInput] = useState(initialUrl);
   const [state, setState] = useState<ViewerState>(
     initialUrl.trim() ? { status: "loading" } : { status: "idle" }
@@ -102,7 +111,7 @@ export function PreviewWorkspace({ initialUrl = "" }: PreviewWorkspaceProps) {
     }
 
     setState({ status: "loading" });
-    const nextState = await fetchDiagram(trimmed, controller.signal);
+    const nextState = await fetchDiagram(trimmed, controller.signal, false);
     if (!controller.signal.aborted) {
       setState(nextState);
     }
@@ -115,16 +124,18 @@ export function PreviewWorkspace({ initialUrl = "" }: PreviewWorkspaceProps) {
     const controller = new AbortController();
     abortControllerRef.current = controller;
 
-    void fetchDiagram(trimmed, controller.signal).then((nextState) => {
-      if (!controller.signal.aborted) {
-        setState(nextState);
+    void fetchDiagram(trimmed, controller.signal, preserveBrowserUrl).then(
+      (nextState) => {
+        if (!controller.signal.aborted) {
+          setState(nextState);
+        }
       }
-    });
+    );
 
     return () => {
       controller.abort();
     };
-  }, [initialUrl]);
+  }, [initialUrl, preserveBrowserUrl]);
 
   const handleSelectSample = useCallback(
     (sampleUrl: string) => {
@@ -189,6 +200,7 @@ export function PreviewWorkspace({ initialUrl = "" }: PreviewWorkspaceProps) {
             scene={state.scene}
             source={state.source}
             warning={state.warning}
+            initialShortPath={initialShortPath}
           />
         )}
       </section>

@@ -10,6 +10,7 @@ import type {
 import "@excalidraw/excalidraw/index.css";
 import { useTheme } from "@/components/theme-provider";
 import { ViewerToolbar } from "@/components/preview/viewer-toolbar";
+import type { ShortenApiResponse } from "@/app/api/shorten/route";
 import type { ExcalidrawScenePayload, PreviewSourceMeta } from "@/types/preview";
 
 const Excalidraw = dynamic(
@@ -21,13 +22,19 @@ interface DiagramViewerProps {
   scene: ExcalidrawScenePayload;
   source: PreviewSourceMeta;
   warning?: string;
+  initialShortPath?: string;
 }
 
 const ZOOM_STEP = 0.2;
 const MIN_ZOOM = 0.1;
 const MAX_ZOOM = 5;
 
-export function DiagramViewer({ scene, source, warning }: DiagramViewerProps) {
+export function DiagramViewer({
+  scene,
+  source,
+  warning,
+  initialShortPath,
+}: DiagramViewerProps) {
   const { theme } = useTheme();
   const containerRef = useRef<HTMLDivElement>(null);
   const apiRef = useRef<ExcalidrawImperativeAPI | null>(null);
@@ -36,6 +43,10 @@ export function DiagramViewer({ scene, source, warning }: DiagramViewerProps) {
   const [zoomPercent, setZoomPercent] = useState(100);
   const [isFullscreen, setIsFullscreen] = useState(false);
   const [copiedShareUrl, setCopiedShareUrl] = useState(false);
+  const [isShortening, setIsShortening] = useState(false);
+  const [shortPath, setShortPath] = useState<string | undefined>(
+    initialShortPath
+  );
 
   const initialData = useMemo<ExcalidrawInitialDataState>(() => {
     const viewBackgroundColor =
@@ -154,12 +165,46 @@ export function DiagramViewer({ scene, source, warning }: DiagramViewerProps) {
   }, []);
 
   const handleCopyShareUrl = useCallback(async () => {
-    const shareUrl = new URL("/preview", window.location.origin);
-    shareUrl.searchParams.set("url", source.url);
-    await navigator.clipboard.writeText(shareUrl.toString());
+    if (shortPath) {
+      await navigator.clipboard.writeText(
+        `${window.location.origin}${shortPath}`
+      );
+      setCopiedShareUrl(true);
+      window.setTimeout(() => setCopiedShareUrl(false), 2000);
+      return;
+    }
+
+    setIsShortening(true);
+    try {
+      const res = await fetch("/api/shorten", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ url: source.url }),
+      });
+      const payload = (await res.json()) as ShortenApiResponse;
+
+      if (payload.ok) {
+        setShortPath(payload.shortPath);
+        window.history.replaceState(null, "", payload.shortPath);
+        await navigator.clipboard.writeText(
+          `${window.location.origin}${payload.shortPath}`
+        );
+        setCopiedShareUrl(true);
+        window.setTimeout(() => setCopiedShareUrl(false), 2000);
+        return;
+      }
+    } catch {
+      // Fall back to standard preview URL if shorten endpoint is unavailable
+    } finally {
+      setIsShortening(false);
+    }
+
+    const fallbackUrl = new URL("/preview", window.location.origin);
+    fallbackUrl.searchParams.set("url", source.url);
+    await navigator.clipboard.writeText(fallbackUrl.toString());
     setCopiedShareUrl(true);
     window.setTimeout(() => setCopiedShareUrl(false), 2000);
-  }, [source.url]);
+  }, [shortPath, source.url]);
 
   return (
     <div
@@ -171,6 +216,8 @@ export function DiagramViewer({ scene, source, warning }: DiagramViewerProps) {
         zoomPercent={zoomPercent}
         isFullscreen={isFullscreen}
         copiedShareUrl={copiedShareUrl}
+        isShortening={isShortening}
+        shortPath={shortPath}
         onZoomOut={handleZoomOut}
         onZoomReset={handleZoomReset}
         onZoomIn={handleZoomIn}

@@ -3,6 +3,7 @@
 import {
   Check,
   ExternalLink,
+  Loader2,
   Maximize2,
   Minimize2,
   Scan,
@@ -17,6 +18,8 @@ interface ViewerToolbarProps {
   zoomPercent: number;
   isFullscreen: boolean;
   copiedShareUrl: boolean;
+  isShortening: boolean;
+  shortPath?: string;
   onZoomOut: () => void;
   onZoomReset: () => void;
   onZoomIn: () => void;
@@ -30,6 +33,8 @@ export function ViewerToolbar({
   zoomPercent,
   isFullscreen,
   copiedShareUrl,
+  isShortening,
+  shortPath,
   onZoomOut,
   onZoomReset,
   onZoomIn,
@@ -69,18 +74,33 @@ export function ViewerToolbar({
         aria-label="Diagram viewer controls"
         className="flex items-center gap-1"
       >
+        {shortPath && (
+          <span
+            title={`Tiny URL: ${shortPath}`}
+            className="hidden rounded-control border border-border bg-surface-muted/60 px-2 py-1 font-mono text-sm text-muted md:inline-block"
+          >
+            {shortPath}
+          </span>
+        )}
+
         <button
           type="button"
           onClick={onCopyShareUrl}
+          disabled={isShortening}
           aria-label={
-            copiedShareUrl ? "Share link copied" : "Copy shareable preview link"
+            copiedShareUrl ? "Tiny link copied" : "Copy tiny shareable link"
           }
           title={
-            copiedShareUrl ? "Share link copied" : "Copy shareable preview link"
+            copiedShareUrl ? "Tiny link copied" : "Copy tiny shareable link"
           }
-          className="mr-1 inline-flex h-8 items-center gap-1.5 rounded-control border border-border bg-surface px-2.5 text-sm font-medium text-foreground transition-colors hover:border-border-strong hover:bg-surface-muted focus-visible:outline-2 focus-visible:outline-focus"
+          className="mr-1 inline-flex h-8 items-center gap-1.5 rounded-control border border-border bg-surface px-2.5 text-sm font-medium text-foreground transition-colors hover:border-border-strong hover:bg-surface-muted focus-visible:outline-2 focus-visible:outline-focus disabled:cursor-not-allowed disabled:opacity-60"
         >
-          {copiedShareUrl ? (
+          {isShortening ? (
+            <>
+              <Loader2 className="h-3.5 w-3.5 animate-spin text-brand" aria-hidden="true" />
+              <span className="hidden sm:inline">Shortening...</span>
+            </>
+          ) : copiedShareUrl ? (
             <>
               <Check className="h-3.5 w-3.5 text-success" aria-hidden="true" />
               <span>Copied</span>
