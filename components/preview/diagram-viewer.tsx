@@ -84,12 +84,23 @@ export function DiagramViewer({
     }
 
     const frameId = requestAnimationFrame(() => {
+      api.refresh();
       api.scrollToContent(undefined, { fitToContent: true });
       const currentZoom = api.getAppState().zoom?.value ?? 1;
       setZoomPercent(Math.round(currentZoom * 100));
     });
 
-    return () => cancelAnimationFrame(frameId);
+    const timerId = window.setTimeout(() => {
+      api.refresh();
+      api.scrollToContent(undefined, { fitToContent: true });
+      const currentZoom = api.getAppState().zoom?.value ?? 1;
+      setZoomPercent(Math.round(currentZoom * 100));
+    }, 100);
+
+    return () => {
+      cancelAnimationFrame(frameId);
+      window.clearTimeout(timerId);
+    };
   }, [apiReady, scene]);
 
   useEffect(() => {
@@ -209,7 +220,7 @@ export function DiagramViewer({
   return (
     <div
       ref={containerRef}
-      className="flex h-full min-h-[34rem] flex-col overflow-hidden bg-viewer-background"
+      className="flex h-full min-h-[36rem] w-full flex-1 flex-col overflow-hidden bg-viewer-background"
     >
       <ViewerToolbar
         source={source}
@@ -232,8 +243,9 @@ export function DiagramViewer({
         </div>
       )}
 
-      <div className="relative flex-1 min-h-[30rem]">
-        <Excalidraw
+      <div className="relative flex-1 min-h-[32rem] w-full">
+        <div className="absolute inset-0">
+          <Excalidraw
           key={source.url}
           excalidrawAPI={handleExcalidrawApi}
           initialData={initialData}
@@ -258,6 +270,7 @@ export function DiagramViewer({
             },
           }}
         />
+        </div>
       </div>
     </div>
   );
