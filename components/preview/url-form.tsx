@@ -10,7 +10,7 @@ interface UrlFormProps {
 }
 
 const EXAMPLE_GITHUB_URL =
-  "https://github.com/github/awesome-copilot/blob/main/skills/excalidraw-diagram-generator/templates/flowchart-template.excalidraw";
+  "https://github.com/PankajKumar1947/Portl-Society-Management-App/blob/main/docs/.excalidraw";
 
 export function UrlForm({
   value,

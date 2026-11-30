@@ -8,12 +8,12 @@ interface SampleDiagram {
 
 const SAMPLE_DIAGRAMS: SampleDiagram[] = [
   {
-    label: "Flowchart template",
-    url: "https://github.com/github/awesome-copilot/blob/main/skills/excalidraw-diagram-generator/templates/flowchart-template.excalidraw",
+    label: "Portl Society diagram",
+    url: "https://github.com/PankajKumar1947/Portl-Society-Management-App/blob/main/docs/.excalidraw",
   },
   {
-    label: "Class diagram template",
-    url: "https://github.com/github/awesome-copilot/blob/main/skills/excalidraw-diagram-generator/templates/class-diagram-template.excalidraw",
+    label: "Flowchart template",
+    url: "https://github.com/github/awesome-copilot/blob/main/skills/excalidraw-diagram-generator/templates/flowchart-template.excalidraw",
   },
 ];
 
