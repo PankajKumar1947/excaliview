@@ -1,6 +1,15 @@
+import type { Metadata } from "next";
 import { Suspense } from "react";
 import { PreviewWorkspace } from "@/components/preview/preview-workspace";
 import { ViewerLoading } from "@/components/preview/viewer-loading";
+
+export const metadata: Metadata = {
+  title: "Diagram Preview",
+  robots: {
+    index: false,
+    follow: true,
+  },
+};
 
 interface PreviewPageProps {
   searchParams: Promise<{ url?: string | string[] }>;

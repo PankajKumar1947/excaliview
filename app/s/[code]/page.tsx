@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { connection } from "next/server";
 import { Suspense } from "react";
@@ -5,6 +6,14 @@ import { AlertCircle, ArrowLeft } from "lucide-react";
 import { ShortLinkViewer } from "@/components/preview/short-link-viewer";
 import { ViewerLoading } from "@/components/preview/viewer-loading";
 import { getShortLinkByCode } from "@/lib/db/short-links";
+
+export const metadata: Metadata = {
+  title: "Shared Diagram",
+  robots: {
+    index: false,
+    follow: false,
+  },
+};
 
 interface ShortLinkPageProps {
   params: Promise<{ code: string }>;
